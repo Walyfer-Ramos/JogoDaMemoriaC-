@@ -15,15 +15,18 @@ public class Carta : MonoBehaviour
 
     void Start()
     {
+
         cardImage = GetComponent<Image>();
-        cardImage.sprite = backImage;
+        cardImage.sprite = frontImage;
         gameControler = FindFirstObjectByType<GameControler>();
         button = GetComponent<Button>();
+        StartCoroutine(EsperaAntesDeVirar());
+        
     }
 
     public void onClick()
     {
-        if (!ViradoPraCima)
+        if (!ViradoPraCima && gameControler.CanFlip())
         {
             VirarPraCima();
             gameControler.CardRevelada(this);
@@ -45,6 +48,12 @@ public class Carta : MonoBehaviour
     public void BloquearBotao()
     {
         button.interactable = false;
+    }
+
+        private System.Collections.IEnumerator EsperaAntesDeVirar()
+    {
+        yield return new WaitForSeconds(3f);
+        VirarPraBaixo();
     }
 
 }

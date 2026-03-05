@@ -10,13 +10,15 @@ public class Tabuleiro : MonoBehaviour
     public List<Sprite> cardImages;
     public GameControler gameControler;
 
+    public Carta carta;
+
 
 
     private List<Carta> cartas = new List<Carta>();
 
     void Start()
     {
-        GerarTabuleiro();
+        GerarTabuleiro();        
     }
 
     public void GerarTabuleiro()

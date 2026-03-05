@@ -1,11 +1,20 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class GameControler : MonoBehaviour
 {
     private List<Carta> revelandoCards = new List<Carta>();
     private bool canFlip = true;
+    
+    public TextMeshProUGUI textoPontuação;
+    private int pontos = 0;
 
+    void Start()
+    {
+        AtualizarPontos();
+    }
 
     public void CardRevelada(Carta card)
     {
@@ -24,12 +33,16 @@ public class GameControler : MonoBehaviour
 
         if(revelandoCards[0].cardId == revelandoCards[1].cardId)
         {
+            pontos += 50;
+            AtualizarPontos();
             revelandoCards[0].BloquearBotao();
             revelandoCards[1].BloquearBotao();
             Debug.Log("Par Encontrado");
         }
         else
         {
+            pontos -= 10;
+            AtualizarPontos();
             revelandoCards[0].VirarPraBaixo();
             revelandoCards[1].VirarPraBaixo();
             Debug.Log("Não Encontrado");
@@ -40,6 +53,16 @@ public class GameControler : MonoBehaviour
     public bool CanFlip()
     {
         return canFlip;
+    }
+
+
+    private void AtualizarPontos()
+    {
+        textoPontuação.text = "Pontos" + pontos;
+    }
+    private void ResetarPontos()
+    {
+        pontos = 0;
     }
 
 }
