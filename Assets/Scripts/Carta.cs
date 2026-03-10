@@ -36,13 +36,16 @@ public class Carta : MonoBehaviour
     public void VirarPraCima()
     {
         ViradoPraCima = true;
-        cardImage.sprite = frontImage;
+        //cardImage.sprite = frontImage;
+        AnimacaoVirada(frontImage);
     }
 
     public void VirarPraBaixo()
     {
         ViradoPraCima = false;
-        cardImage.sprite = backImage;
+        //cardImage.sprite = backImage;
+        AnimacaoVirada(backImage);
+
     }
 
     public void BloquearBotao()
@@ -54,6 +57,15 @@ public class Carta : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         VirarPraBaixo();
+    }
+
+    private void AnimacaoVirada(Sprite newSprite)
+    {
+        LeanTween.scaleX(gameObject, 0f, 0.25f).setEase(LeanTweenType.easeInOutQuad).setOnComplete(() =>
+        {
+            cardImage.sprite = newSprite;
+            LeanTween.scaleX(gameObject, 1f, 0.25f).setEase(LeanTweenType.easeInOutQuad);
+        });
     }
 
 }
