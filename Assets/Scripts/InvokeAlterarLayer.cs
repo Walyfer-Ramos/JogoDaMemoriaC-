@@ -1,24 +1,55 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AlterarLayer : MonoBehaviour
 {
-    public GameObject imagemUI;
+  
+    public float tempoLimite = 10f;
+    private float tempoRestante;
+    public TextMeshProUGUI textoTempo;
+    private int paresEncontrados = 0;
+    private int totalPares = 6;
 
     void Start()
     {
-        if(imagemUI != null)
-        {
-            imagemUI.SetActive(true);
-            Invoke("EsconderImagem", 3f);
-        }
+        tempoRestante = tempoLimite;
 
     }
 
-    void EsconderImagem()
+    void Update()
     {
-        if(imagemUI != null)
+        tempoRestante -= Time.deltaTime;
+        if(tempoRestante <= 0)
         {
-            imagemUI.SetActive(false);
+            FimDaPartida();
+        }
+
+        if(textoTempo != null)
+        {
+            textoTempo.text = "Tempo:\n" + Mathf.CeilToInt(tempoRestante).ToString();
+        }
+    }
+
+    void FimDaPartida()
+    {
+        int pontos = PlayerPrefs.GetInt("PontuacaoFinal", 0);
+
+        int bonusTempo = Mathf.CeilToInt(tempoRestante);
+        int pontuacaoFinal = pontos + bonusTempo;
+
+        PlayerPrefs.SetInt("PontuacaoFinal", pontuacaoFinal);
+
+
+        SceneManager.LoadScene("PontosRank");
+    }
+
+    public void RegistrarParEncontrado()
+    {
+        paresEncontrados++;
+        if(paresEncontrados >= totalPares)
+        {
+            FimDaPartida();
         }
     }
 

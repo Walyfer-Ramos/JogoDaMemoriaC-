@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
+// using UnityEngine.UI;
 using TMPro;
+// using UnityEditor.Build.Content;
 
 public class GameControler : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class GameControler : MonoBehaviour
     
     public TextMeshProUGUI textoPontuação;
     private int pontos = 0;
+    public AlterarLayer alterarLayer;
+
 
     void Start()
     {
@@ -38,6 +41,11 @@ public class GameControler : MonoBehaviour
             revelandoCards[0].BloquearBotao();
             revelandoCards[1].BloquearBotao();
             Debug.Log("Par Encontrado");
+
+            if(alterarLayer != null)
+            {
+                alterarLayer.RegistrarParEncontrado();
+            }
         }
         else
         {
@@ -59,6 +67,7 @@ public class GameControler : MonoBehaviour
     private void AtualizarPontos()
     {
         textoPontuação.text = "Pontos" + pontos;
+        PlayerPrefs.SetInt("PontuacaoFinal", pontos);
     }
     private void ResetarPontos()
     {

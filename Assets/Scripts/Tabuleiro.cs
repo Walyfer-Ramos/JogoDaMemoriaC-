@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor.Rendering;
-using Unity.VisualScripting;
+// using UnityEditor.Rendering;
+// using Unity.VisualScripting;
 
 public class Tabuleiro : MonoBehaviour
 {
