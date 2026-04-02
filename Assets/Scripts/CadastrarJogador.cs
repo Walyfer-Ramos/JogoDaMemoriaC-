@@ -14,6 +14,7 @@ public class CadastrarJogador : MonoBehaviour
     void Start()
     {
         botaoContinue.interactable = false;
+        inputNome.ActivateInputField();
 
         inputNome.onValueChanged.AddListener(delegate{VerificarCampo();});
         inputEmail.onValueChanged.AddListener(delegate{VerificarCampo();});

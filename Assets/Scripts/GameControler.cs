@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-// using UnityEngine.UI;
 using TMPro;
-// using UnityEditor.Build.Content;
 
 public class GameControler : MonoBehaviour
 {
@@ -50,6 +48,7 @@ public class GameControler : MonoBehaviour
         else
         {
             pontos -= 10;
+            if (pontos < 0) pontos = 0;
             AtualizarPontos();
             revelandoCards[0].VirarPraBaixo();
             revelandoCards[1].VirarPraBaixo();

@@ -20,6 +20,8 @@ public class Carta : MonoBehaviour
         cardImage.sprite = frontImage;
         gameControler = FindFirstObjectByType<GameControler>();
         button = GetComponent<Button>();
+
+        button.interactable = false;
         StartCoroutine(EsperaAntesDeVirar());
         
     }
@@ -57,6 +59,8 @@ public class Carta : MonoBehaviour
     {
         yield return new WaitForSeconds(3f);
         VirarPraBaixo();
+
+        button.interactable = true;
     }
 
     private void AnimacaoVirada(Sprite newSprite)
